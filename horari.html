@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Horari</title>
+
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --grid: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.65);
+
+      /* Colores tipo tu horario */
+      --purple: #5a4a73;
+      --purple-border: #8a7db0;
+
+      --green: #09a55a;
+      --green-border: #3fe08a;
+
+      --blue: #2e2f7a;
+      --blue-border: #6b74ff;
+
+      --brown: #8a5e2f;
+      --brown-border: #caa06f;
+
+      --darkcell: rgba(255,255,255,.03);
+    }
+
+    body{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 14px;
+    }
+
+    /* Banner (opcional) */
+    .banner{
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      display: block;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    h1{
+      margin: 10px 0 16px;
+      font-size: 32px;
+      letter-spacing: .3px;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--grid);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td{
+      border: 1px solid var(--grid);
+      padding: 10px 10px;
+      vertical-align: top;
+    }
+
+    thead th{
+      background: rgba(255,255,255,.04);
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    th.hora{
+      width: 120px;
+    }
+
+    td.hora{
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255,255,255,.02);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    /* Celdas vacías */
+    td.vacia{
+      background: var(--darkcell);
+    }
+
+    /* Bloques de asignatura */
+    .bloc{
+      border-radius: 8px;
+      padding: 10px 10px;
+      border: 1px solid rgba(255,255,255,.20);
+      line-height: 1.25;
+      min-height: 58px; /* look tipo “caja” */
+    }
+    .bloc .codi{
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .bloc .profe,
+    .bloc .aula{
+      font-size: 12px;
+      opacity: .95;
+    }
+    .bloc .sub{
+      font-size: 12px;
+      opacity: .8;
+      margin-top: 6px;
+    }
+
+    /* Colores */
+    .purple{ background: color-mix(in srgb, var(--purple) 92%, black); border-color: var(--purple-border); }
+    .green { background: color-mix(in srgb, var(--green) 92%, black);  border-color: var(--green-border); }
+    .blue  { background: color-mix(in srgb, var(--blue) 92%, black);   border-color: var(--blue-border); }
+    .brown { background: color-mix(in srgb, var(--brown) 92%, black);  border-color: var(--brown-border); }
+
+    /* Que se vea bien en móvil */
+    @media (max-width: 800px){
+      th.hora{ width: 86px; }
+      h1{ font-size: 26px; }
+      th, td{ padding: 8px; }
+      .bloc{ padding: 8px; }
+      .bloc .codi{ font-size: 12px; }
+      .bloc .profe, .bloc .aula, .bloc .sub{ font-size: 11px; }
+    }
+
+    a{ color: #8bd0ff; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- Pon aquí tu banner si quieres -->
+    <img class="banner" src="banner_horario.png" alt="Banner horari">
+
+    <h1>Horari del curs</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="hora">Hora</th>
+          <th>Dilluns</th>
+          <th>Dimarts</th>
+          <th>Dimecres</th>
+          <th>Dijous</th>
+          <th>Divendres</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 08:00 - 09:00 -->
+        <tr>
+          <td class="hora">08:00 - 09:00</td>
+
+          <td rowspan="2">
+            <div class="bloc purple">
+              <div class="codi">1713 Projecte intermodular</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td rowspan="2">
+            <div class="bloc green">
+              <div class="codi">0224 Sistemes operatius en xarxa</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td rowspan="2">
+            <div class="bloc" style="background:#1f2b0f;border-color:#5c7a2b;">
+              <div class="codi">0226 Seguretat informàtica</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td rowspan="2">
+            <div class="bloc purple">
+              <div class="codi">1713 Projecte intermodular</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td rowspan="2">
+            <div class="bloc brown">
+              <div class="codi">0228 Aplicacions web</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- 09:00 - 10:00 (fila “vacía” porque arriba hay rowspan) -->
+        <tr>
+          <td class="hora">09:00 - 10:00</td>
+        </tr>
+
+        <!-- 10:00 - 11:00 -->
+        <tr>
+          <td class="hora">10:00 - 11:00</td>
+
+          <td>
+            <div class="bloc blue">
+              <div class="codi">Tutoria / Simbx</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc blue">
+              <div class="codi">0227 Serveis de xarxa</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc purple">
+              <div class="codi">1713 Projecte intermodular</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc blue">
+              <div class="codi">0227 Serveis de xarxa</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td rowspan="2">
+            <div class="bloc" style="background:#1f2b0f;border-color:#5c7a2b;">
+              <div class="codi">0226 Seguretat informàtica</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- 11:00 - 11:30 -->
+        <tr>
+          <td class="hora">11:00 - 11:30</td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+        </tr>
+
+        <!-- 11:30 - 12:30 -->
+        <tr>
+          <td class="hora">11:30 - 12:30</td>
+
+          <td>
+            <div class="bloc purple">
+              <div class="codi">1710 Itinerari personal...</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc blue">
+              <div class="codi">0227 Serveis de xarxa</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc purple">
+              <div class="codi">1713 Projecte intermodular</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc green">
+              <div class="codi">0224 Sistemes operatius...</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+
+          <td>
+            <div class="bloc purple">
+              <div class="codi">1713 Projecte intermodular</div>
+              <div class="profe">PROFE</div>
+              <div class="aula">Taller Informàtica 1</div>
+              <div class="sub">2 CFM Sistemes Microinformàtics</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- 12:30 - 13:30 -->
+        <tr>
+          <td class="hora">12:30 - 13:30</td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+          <td class="vacia"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:14px;"><a href="index.html">Tornar a l'inici</a></p>
+  </div>
+</body>
+</html>
