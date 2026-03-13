@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulari de contacte</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Formulari de contacte i suggeriments</h1>
+
+    <form action="enviar.php" method="POST">
+        
+        <label for="nom">Nom:</label><br>
+        <input type="text" id="nom" name="nom" required><br><br>
+
+        <label for="cognoms">Cognoms:</label><br>
+        <input type="text" id="cognoms" name="cognoms" required><br><br>
+
+        <label for="correu">Correu electrònic:</label><br>
+        <input type="text" id="correu" name="correu" required><br><br>
+
+        <label for="password">Paraula secreta:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="naixement">Data de naixement:</label><br>
+        <input type="date" id="naixement" name="naixement" required><br><br>
+
+        <label for="edat">Anys que té l'usuari:</label><br>
+        <select id="edat" name="edat" required>
+            <option value="">-- Selecciona una edat --</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21 o més">21 o més</option>
+        </select><br><br>
+
+        <p><strong>Curs que està cursant:</strong></p>
+        <input type="radio" id="eso" name="curs" value="ESO" required>
+        <label for="eso">ESO</label><br>
+
+        <input type="radio" id="batxillerat" name="curs" value="Batxillerat">
+        <label for="batxillerat">Batxillerat</label><br>
+
+        <input type="radio" id="cfgm" name="curs" value="CFGM">
+        <label for="cfgm">CFGM</label><br>
+
+        <input type="radio" id="cfgs" name="curs" value="CFGS">
+        <label for="cfgs">CFGS</label><br>
+
+        <input type="radio" id="grau_basic" name="curs" value="Cicle Formatiu de Grau Bàsic">
+        <label for="grau_basic">Cicle Formatiu de Grau Bàsic</label><br>
+
+        <input type="radio" id="curs_especialitzacio" name="curs" value="Curs d'Especialització FP">
+        <label for="curs_especialitzacio">Curs d'Especialització FP</label><br>
+
+        <input type="radio" id="fpdual" name="curs" value="FP Dual">
+        <label for="fpdual">FP Dual</label><br>
+
+        <input type="radio" id="pfi" name="curs" value="PFI">
+        <label for="pfi">PFI</label><br><br>
+
+        <p><strong>Interessos o gustos:</strong></p>
+        <input type="checkbox" id="tecnologia" name="gustos[]" value="Tecnologia">
+        <label for="tecnologia">Tecnologia</label><br>
+
+        <input type="checkbox" id="videojocs" name="gustos[]" value="Videojocs">
+        <label for="videojocs">Videojocs</label><br>
+
+        <input type="checkbox" id="musica" name="gustos[]" value="Música">
+        <label for="musica">Música</label><br>
+
+        <input type="checkbox" id="esport" name="gustos[]" value="Esport">
+        <label for="esport">Esport</label><br>
+
+        <input type="checkbox" id="lectura" name="gustos[]" value="Lectura">
+        <label for="lectura">Lectura</label><br>
+
+        <input type="checkbox" id="altres" name="gustos[]" value="Altres gustos">
+        <label for="altres">Altres gustos</label><br><br>
+
+        <label for="missatge">Explica per què vols contactar amb nosaltres:</label><br>
+        <textarea id="missatge" name="missatge" rows="6" cols="50" required></textarea><br><br>
+
+        <input type="submit" value="Enviar dades">
+        <input type="reset" value="Esborrar">
+
+    </form>
+
+</body>
+</html>
